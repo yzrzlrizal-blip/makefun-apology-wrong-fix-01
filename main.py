@@ -28,7 +28,7 @@ def main() -> None:
     if not LINE.strip() or "\n" in LINE or "\r" in LINE:
         raise SystemExit("entry must be a single non-blank line")
 
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "entry.txt")
     tmp_path = out_path + ".tmp"
